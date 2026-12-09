@@ -64,7 +64,7 @@ export default function Contact({ contact }: { contact: ContactData }) {
   const displayMessage = formData.message ? `"${formData.message}"` : '"[Awaiting Message]"'
 
   return (
-    <section id="contact" className="relative py-28 px-4 bg-[#07090e] overflow-hidden">
+    <section id="contact" className="relative py-16 sm:py-24 md:py-28 px-4 bg-[#07090e] overflow-hidden">
       {/* Background Watermark Typography */}
       <div className="contact-bg-typography-container" aria-hidden="true">
         <div className="contact-bg-typography-track contact-bg-drift-a">
@@ -106,7 +106,7 @@ export default function Contact({ contact }: { contact: ContactData }) {
               />
 
               {/* Main Outer Glass Card Container */}
-              <div className="contact-left-card relative rounded-[32px] p-8 sm:p-10 h-full flex flex-col justify-between overflow-hidden border border-white/15 bg-[#080b12]/85 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]">
+              <div className="contact-left-card relative rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 lg:p-10 h-full flex flex-col justify-between overflow-hidden border border-white/15 bg-[#080b12]/85 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]">
                 {/* Top specular reflection sheen line */}
                 <div 
                   className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none z-20"
@@ -151,7 +151,7 @@ export default function Contact({ contact }: { contact: ContactData }) {
                       </div>
                     </div>
 
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3 leading-tight">
+                    <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3 leading-tight">
                       Let&apos;s Build Something Exceptional.
                     </h2>
 
@@ -160,13 +160,13 @@ export default function Contact({ contact }: { contact: ContactData }) {
                     </p>
 
                     {/* Compact contact quick badges */}
-                    <div className="flex flex-wrap items-center gap-3 mb-6 text-xs font-mono">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 text-xs font-mono">
                       <a 
                         href={`mailto:${contact.email}`} 
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 text-white/80 hover:text-white transition-all backdrop-blur-md"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 text-white/80 hover:text-white transition-all backdrop-blur-md max-w-full"
                       >
-                        <Mail className="w-3.5 h-3.5 text-slate-300" />
-                        <span>{contact.email}</span>
+                        <Mail className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+                        <span className="truncate">{contact.email}</span>
                       </a>
                       <a 
                         href={contact.github} 
@@ -190,9 +190,9 @@ export default function Contact({ contact }: { contact: ContactData }) {
                   </div>
 
                   {/* Nested Inner Code Card */}
-                  <div className="contact-inner-code-card mt-auto bg-[#07090f]/90 backdrop-blur-xl rounded-2xl p-5 border border-white/15 font-mono text-xs sm:text-sm text-white/80 shadow-2xl relative overflow-hidden">
+                  <div className="contact-inner-code-card mt-auto bg-[#07090f]/90 backdrop-blur-xl rounded-2xl p-4 sm:p-5 border border-white/15 font-mono text-xs sm:text-sm text-white/80 shadow-2xl relative overflow-hidden">
                     <div className="contact-inner-shimmer" aria-hidden="true" />
-                    <div className="flex items-center justify-between text-white/40 text-[11px] mb-3 pb-2 border-b border-white/5 select-none">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-white/40 text-[11px] mb-3 pb-2 border-b border-white/5 select-none">
                       <span>// payload_preview.json</span>
                       <span className="text-[10px] text-emerald-400 uppercase tracking-wider flex items-center gap-1.5 font-mono font-semibold">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
@@ -200,19 +200,19 @@ export default function Contact({ contact }: { contact: ContactData }) {
                       </span>
                     </div>
                     <div className="space-y-2 text-white/90">
-                      <div className="flex gap-2 items-center">
-                        <span className="text-slate-400 select-none">sender:</span>
-                        <span className={fullName ? "text-emerald-300 font-medium" : "text-white/40"}>{displaySender}</span>
+                      <div className="flex gap-2 items-start">
+                        <span className="text-slate-400 select-none shrink-0">sender:</span>
+                        <span className={`break-words min-w-0 ${fullName ? "text-emerald-300 font-medium" : "text-white/40"}`}>{displaySender}</span>
                         {!fullName && <span className="contact-cursor-blink">|</span>}
                       </div>
-                      <div className="flex gap-2 items-center">
-                        <span className="text-slate-400 select-none">email:</span>
-                        <span className={formData.email ? "text-emerald-300 font-medium" : "text-white/40"}>{displayEmail}</span>
+                      <div className="flex gap-2 items-start">
+                        <span className="text-slate-400 select-none shrink-0">email:</span>
+                        <span className={`break-all min-w-0 ${formData.email ? "text-emerald-300 font-medium" : "text-white/40"}`}>{displayEmail}</span>
                         {fullName && !formData.email && <span className="contact-cursor-blink">|</span>}
                       </div>
                       <div className="flex gap-2 items-start">
                         <span className="text-slate-400 select-none shrink-0 pt-0.5">message:</span>
-                        <span className={`break-all ${formData.message ? "text-emerald-300 font-medium" : "text-white/40"}`}>{displayMessage}</span>
+                        <span className={`break-words min-w-0 ${formData.message ? "text-emerald-300 font-medium" : "text-white/40"}`}>{displayMessage}</span>
                         {formData.email && !formData.message && <span className="contact-cursor-blink">|</span>}
                       </div>
                     </div>
@@ -224,7 +224,7 @@ export default function Contact({ contact }: { contact: ContactData }) {
 
           {/* RIGHT CARD */}
           <AnimateOnScroll animation="fade-up" delay={180} duration={750} once={true} className="h-full">
-            <div className="contact-right-card hud-card rounded-[32px] p-8 sm:p-10 h-full flex flex-col justify-between border border-white/10">
+            <div className="contact-right-card hud-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 lg:p-10 h-full flex flex-col justify-between border border-white/10">
               <form onSubmit={handleSubmit} className="space-y-5 flex flex-col justify-between h-full">
                 {isSuccess && (
                   <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm font-medium animate-in fade-in">

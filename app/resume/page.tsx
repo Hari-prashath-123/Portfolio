@@ -9,8 +9,8 @@ import { AnimateOnScroll } from "@/components/scroll-animations"
 export default function ResumePage() {
   const handleDownload = () => {
     const link = document.createElement("a")
-    link.href = "/resume.pdf"
-    link.download = "Hariprashath-B-Resume.pdf"
+    link.href = "/api/assets/resume"
+    link.download = "Hariprashath-Resume.pdf"
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -20,14 +20,14 @@ export default function ResumePage() {
     <main className="min-h-screen">
       <Header />
 
-      <section className="py-20 px-4 bg-background">
+      <section className="py-12 sm:py-20 px-4 bg-background">
         <div className="max-w-3xl mx-auto">
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {/* Header */}
             <AnimateOnScroll animation="fade-up">
-              <div className="text-center space-y-4 mb-12">
-                <h1 className="text-4xl md:text-5xl font-bold">My Resume</h1>
-                <p className="text-xl text-muted-foreground">
+              <div className="text-center space-y-3 sm:space-y-4 mb-8 sm:mb-12">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">My Resume</h1>
+                <p className="text-base sm:text-xl text-muted-foreground">
                   Download my comprehensive resume or explore my qualifications below
                 </p>
               </div>
@@ -38,7 +38,7 @@ export default function ResumePage() {
               <div className="flex justify-center">
                 <button
                   onClick={handleDownload}
-                  className="water-glass-btn flex items-center gap-3 px-8 py-4 rounded-2xl text-white font-bold text-base hover:scale-105 shadow-2xl"
+                  className="water-glass-btn w-full sm:w-auto justify-center flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl text-white font-bold text-sm sm:text-base hover:scale-105 shadow-2xl"
                 >
                   <Download className="w-5 h-5 text-white" />
                   Download Resume (PDF)
@@ -48,9 +48,9 @@ export default function ResumePage() {
 
             {/* Resume Preview */}
             <AnimateOnScroll animation="fade-up" delay={200}>
-              <div className="water-glass-card p-8 sm:p-10 rounded-3xl space-y-8 shadow-2xl">
+              <div className="water-glass-card p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl space-y-5 sm:space-y-8 shadow-2xl">
                 {/* Career Objective */}
-                <section className="water-glass-panel p-6 rounded-2xl">
+                <section className="water-glass-panel p-4 sm:p-6 rounded-2xl">
                   <h2 className="text-xl sm:text-2xl font-bold mb-3 text-foreground flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-white" />
                     Career Objective
@@ -61,7 +61,7 @@ export default function ResumePage() {
                 </section>
 
                 {/* Education */}
-                <section className="water-glass-panel p-6 rounded-2xl">
+                <section className="water-glass-panel p-4 sm:p-6 rounded-2xl">
                   <h2 className="text-xl sm:text-2xl font-bold mb-3 text-foreground flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
                     Education
@@ -76,7 +76,7 @@ export default function ResumePage() {
                 </section>
 
                 {/* Experience */}
-                <section className="water-glass-panel p-6 rounded-2xl">
+                <section className="water-glass-panel p-4 sm:p-6 rounded-2xl">
                   <h2 className="text-xl sm:text-2xl font-bold mb-3 text-foreground flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-white" />
                     Experience
@@ -102,7 +102,7 @@ export default function ResumePage() {
                 </section>
 
                 {/* Certifications */}
-                <section className="water-glass-panel p-6 rounded-2xl">
+                <section className="water-glass-panel p-4 sm:p-6 rounded-2xl">
                   <h2 className="text-xl sm:text-2xl font-bold mb-3 text-foreground flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-accent" />
                     Certifications
@@ -128,7 +128,7 @@ export default function ResumePage() {
                 </section>
 
                 {/* Leadership */}
-                <section className="water-glass-panel p-6 rounded-2xl">
+                <section className="water-glass-panel p-4 sm:p-6 rounded-2xl">
                   <h2 className="text-xl sm:text-2xl font-bold mb-3 text-foreground flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-white" />
                     Leadership & Achievements
@@ -152,7 +152,7 @@ export default function ResumePage() {
                 </section>
 
                 {/* Skills */}
-                <section className="water-glass-panel p-6 rounded-2xl">
+                <section className="water-glass-panel p-4 sm:p-6 rounded-2xl">
                   <h2 className="text-xl sm:text-2xl font-bold mb-3 text-foreground flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-primary" />
                     Technical Skills

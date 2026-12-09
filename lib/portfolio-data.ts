@@ -85,7 +85,7 @@ export interface PortfolioData {
 // ─── Default / seed data exactly matching current website ─────────────────────
 export const DEFAULT_DATA: PortfolioData = {
   hero: {
-    name: "Hariprashath B",
+    name: "Hariprashath",
     role: "AI Engineer & Full-Stack Architect",
     tagline: "Crafting Intelligent Systems",
     bio: "Final-year B.Tech AI & Data Science student building agentic AI systems, generative AI solutions, and full-stack platforms that solve real-world problems.",

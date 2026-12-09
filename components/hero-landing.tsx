@@ -3,6 +3,69 @@
 import React, { useEffect, useRef, useState, useCallback } from "react"
 import Image from "next/image"
 
+function getLandingDisplayName(rawName?: string): string {
+  const trimmed = (rawName || "HARIPRASHATH").trim()
+  const withoutTrailingB = trimmed
+    .replace(/\s+B$/i, "")
+    .replace(/HARIPRASHATHB$/i, "HARIPRASHATH")
+  return withoutTrailingB.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "HARIPRASHATH"
+}
+
+function drawNameOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  rawName?: string
+) {
+  if (width <= 0 || height <= 0) return
+  const targetText = getLandingDisplayName(rawName)
+
+  ctx.fillStyle = "#FFFFFF"
+  ctx.fillRect(0, 0, width, height)
+
+  ctx.save()
+  const isPortraitViewport = height > width
+  const maxTextWidth = width * (isPortraitViewport ? 0.92 : 0.9)
+  let fontSize = Math.floor(width * 0.14)
+
+  const setFont = (size: number) => {
+    ctx.font = `900 ${size}px "Inter", "Helvetica Neue", "Arial Black", -apple-system, sans-serif`
+    if ("letterSpacing" in ctx) {
+      ctx.letterSpacing = "-0.03em"
+    }
+  }
+
+  setFont(fontSize)
+  const metrics = ctx.measureText(targetText)
+  const bboxWidth =
+    metrics.actualBoundingBoxLeft !== undefined &&
+    metrics.actualBoundingBoxRight !== undefined
+      ? metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight
+      : 0
+  const measuredWidth = Math.max(metrics.width, bboxWidth)
+
+  if (measuredWidth > maxTextWidth && measuredWidth > 0) {
+    fontSize = Math.floor(fontSize * (maxTextWidth / measuredWidth))
+  }
+
+  const maxVerticalSize = Math.floor(height * 0.32)
+  if (fontSize > maxVerticalSize) {
+    fontSize = maxVerticalSize
+  }
+  if (fontSize < 18) fontSize = 18
+
+  setFont(fontSize)
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillStyle = "#000000"
+
+  const posX = width / 2
+  const posY = isPortraitViewport ? height * 0.36 : height * 0.48
+
+  ctx.fillText(targetText, posX, posY)
+  ctx.restore()
+}
+
 export default function HeroLanding({ name }: { name?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -224,37 +287,7 @@ export default function HeroLanding({ name }: { name?: string }) {
       textCanvas.width = width
       textCanvas.height = height
 
-      // 1. Pure White Background
-      textCtx.fillStyle = "#FFFFFF"
-      textCtx.fillRect(0, 0, width, height)
-
-      // 2. Compute dynamic responsive typography size
-      // Spanning 75-88% of viewport width
-      const cleanName = (name || "HARIPRASHATH").replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "HARIPRASHATH"
-      const targetText = cleanName
-      textCtx.save()
-
-      let fontSize = Math.floor(width * 0.125)
-      // Cap fontSize to fit cleanly vertically
-      if (fontSize > height * 0.32) {
-        fontSize = Math.floor(height * 0.32)
-      }
-      if (fontSize < 38) fontSize = 38
-
-      textCtx.font = `900 ${fontSize}px "Inter", "Helvetica Neue", "Arial Black", -apple-system, sans-serif`
-      textCtx.textAlign = "center"
-      textCtx.textBaseline = "middle"
-      textCtx.fillStyle = "#000000"
-
-      // Letter spacing simulation via precise measurement
-      textCtx.letterSpacing = "-0.04em"
-
-      // Position: Centered horizontally, centered around 48% vertical height
-      const posX = width / 2
-      const posY = height * 0.48
-
-      textCtx.fillText(targetText, posX, posY)
-      textCtx.restore()
+      drawNameOnCanvas(textCtx, width, height, name)
 
       // Upload to GPU
       if (textTexture) {
@@ -268,8 +301,8 @@ export default function HeroLanding({ name }: { name?: string }) {
       if (!canvas) return
       // Cap raised to 3 to keep the texture crisp during the CSS scale-up
       const dpr = Math.min(window.devicePixelRatio || 1, 3)
-      const width = canvas.clientWidth * dpr
-      const height = canvas.clientHeight * dpr
+      const width = Math.round(canvas.clientWidth * dpr)
+      const height = Math.round(canvas.clientHeight * dpr)
 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width
@@ -329,22 +362,16 @@ export default function HeroLanding({ name }: { name?: string }) {
       glCtx.deleteBuffer(positionBuffer)
       if (textTexture) glCtx.deleteTexture(textTexture)
     }
-  }, [])
+  }, [name])
 
   // 2D Canvas Fallback (if WebGL is not supported)
   function render2DFallback(canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
-    const dpr = window.devicePixelRatio || 1
-    canvas.width = canvas.clientWidth * dpr
-    canvas.height = canvas.clientHeight * dpr
-    ctx.fillStyle = "#FFFFFF"
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.font = `900 ${Math.floor(canvas.width * 0.125)}px "Inter", "Arial Black", sans-serif`
-    ctx.fillStyle = "#000000"
-    ctx.textAlign = "center"
-    ctx.textBaseline = "middle"
-    ctx.fillText("HARIPRASHATH", canvas.width / 2, canvas.height * 0.48)
+    const dpr = Math.min(window.devicePixelRatio || 1, 3)
+    canvas.width = Math.round(canvas.clientWidth * dpr)
+    canvas.height = Math.round(canvas.clientHeight * dpr)
+    drawNameOnCanvas(ctx, canvas.width, canvas.height, name)
   }
 
   // Mouse Move Event Listener
@@ -394,7 +421,7 @@ export default function HeroLanding({ name }: { name?: string }) {
       onMouseLeave={handleMouseLeave}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full h-screen min-h-[640px] max-h-[1080px] bg-white overflow-hidden select-none cursor-default"
+      className="relative w-full h-[100dvh] min-h-[540px] sm:min-h-[640px] max-h-[1080px] bg-white overflow-hidden select-none cursor-default"
       style={{
         backgroundColor: "#FFFFFF",
       }}
@@ -436,7 +463,7 @@ export default function HeroLanding({ name }: { name?: string }) {
         genuine "pop" feel rather than a flat slide.
       */}
       <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex items-end justify-center h-[82vh] sm:h-[86vh] md:h-[90vh] lg:h-[94vh] w-auto max-w-none origin-bottom"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex items-end justify-center h-[68dvh] sm:h-[84vh] md:h-[90vh] lg:h-[94vh] w-auto max-w-none origin-bottom"
         style={{
           transform: portraitVisible
             ? "translateY(0%) scale(1)"

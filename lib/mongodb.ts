@@ -1,6 +1,6 @@
 import { MongoClient, Db } from "mongodb"
 
-const MONGODB_URI = process.env.MONGODB_URI || ""
+const MONGODB_URI = process.env.MONGODB_URI || process.env.MANGODB_URI || ""
 const MONGODB_DB = process.env.MONGODB_DB || "portfolio"
 
 // Extend the Node.js global type to cache the connection across hot-reloads in dev

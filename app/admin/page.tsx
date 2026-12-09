@@ -84,17 +84,18 @@ function FileUploader({
       formData.append("file", file)
       formData.append("type", type)
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData })
-      const data = await res.json()
-      if (res.ok) {
+      let data: { url?: string; error?: string } = {}
+      try {
+        data = await res.json()
+      } catch {
+        data = { error: res.status === 413 ? "File too large (max 4.5MB on serverless host)." : `Upload failed (${res.status})` }
+      }
+      if (res.ok && data.url) {
         setUploaded(true)
-        if (type !== "resume") {
-          setPreview(data.url + "?t=" + Date.now())
-        } else {
-          setPreview(data.url)
-        }
+        setPreview(`${data.url}?t=${Date.now()}`)
         setTimeout(() => setUploaded(false), 4000)
       } else {
-        setError(data.error || "Upload failed")
+        setError(data.error || `Upload failed (${res.status})`)
       }
     } catch {
       setError("Network error during upload")
@@ -109,8 +110,8 @@ function FileUploader({
   }
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-      <div className="flex items-center justify-between">
+    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-semibold text-white">{label}</h3>
           <p className="text-xs text-slate-500 mt-0.5">{hint}</p>
@@ -129,9 +130,9 @@ function FileUploader({
         </div>
       )}
       {preview && type === "resume" && (
-        <a href={preview} target="_blank" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 text-blue-400 text-sm hover:text-blue-300 transition-colors border border-slate-700">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-          View Current Resume (/resume.pdf)
+        <a href={preview} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 text-blue-400 text-sm hover:text-blue-300 transition-colors border border-slate-700">
+          <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          View Current Resume
         </a>
       )}
 
@@ -407,24 +408,24 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Top Navbar */}
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-40 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm">
+      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white text-sm shrink-0">
             HP
           </div>
-          <div>
-            <h1 className="font-semibold text-white leading-tight">Admin Portal</h1>
-            <p className="text-xs text-slate-500">Connected to MongoDB Atlas · Live Synchronization</p>
+          <div className="min-w-0">
+            <h1 className="font-semibold text-white leading-tight text-sm sm:text-base truncate">Admin Portal</h1>
+            <p className="hidden sm:block text-xs text-slate-500 truncate">Connected to MongoDB Atlas · Live Synchronization</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 ml-auto">
           <a
             href="/"
             target="_blank"
-            className="px-3.5 py-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1.5"
+            className="px-2.5 sm:px-3.5 py-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1.5"
           >
-            <span>Preview Website</span>
+            <span>Preview<span className="hidden sm:inline"> Website</span></span>
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
           </a>
 
@@ -432,7 +433,7 @@ export default function AdminPage() {
             type="button"
             onClick={save}
             disabled={saving}
-            className={`px-4 py-2 text-sm font-medium rounded-lg transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20 ${
+            className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-blue-500/20 ${
               saved
                 ? "bg-green-600 text-white"
                 : "bg-blue-600 hover:bg-blue-500 text-white disabled:opacity-50"
@@ -441,17 +442,17 @@ export default function AdminPage() {
             {saving ? (
               <>
                 <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" /></svg>
-                Saving...
+                <span>Saving...</span>
               </>
             ) : saved ? (
               <>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                Saved to MongoDB!
+                <span>Saved<span className="hidden sm:inline"> to MongoDB!</span></span>
               </>
             ) : (
               <>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
-                Save Changes (Ctrl+S)
+                <span>Save<span className="hidden sm:inline"> Changes (Ctrl+S)</span></span>
               </>
             )}
           </button>
@@ -468,17 +469,17 @@ export default function AdminPage() {
       </header>
 
       {/* Main Layout */}
-      <div className="flex-1 flex max-w-7xl w-full mx-auto p-6 gap-6">
-        {/* Sidebar Tabs */}
-        <aside className="w-56 shrink-0 space-y-1">
+      <div className="flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto p-4 sm:p-6 gap-4 sm:gap-6">
+        {/* Sidebar Tabs (horizontal scroll on mobile, vertical sidebar on desktop) */}
+        <aside className="w-full lg:w-56 shrink-0 flex lg:flex-col gap-2 lg:gap-1 overflow-x-auto pb-1 lg:pb-0">
           {tabs.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left ${
+              className={`shrink-0 lg:w-full flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-medium transition-all text-left whitespace-nowrap ${
                 tab === t.id
                   ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20"
-                  : "text-slate-400 hover:text-white hover:bg-slate-900"
+                  : "text-slate-400 hover:text-white bg-slate-900/60 lg:bg-transparent hover:bg-slate-900"
               }`}
             >
               <span>{t.icon}</span>
@@ -492,7 +493,7 @@ export default function AdminPage() {
 
           {/* ─── TAB: HERO ───────────────────────────────────────────────── */}
           {tab === "hero" && (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
               <div>
                 <h2 className="text-lg font-semibold text-white">Hero & Identity</h2>
                 <p className="text-xs text-slate-500 mt-0.5">Primary header typography, title badge, and live introductory metrics.</p>
@@ -505,7 +506,7 @@ export default function AdminPage() {
                     value={data.hero.name || ""}
                     onChange={(e) => updateHero("name", e.target.value)}
                     className={inputCls}
-                    placeholder="e.g. Hariprashath B"
+                    placeholder="e.g. Hariprashath"
                   />
                 </Field>
 
@@ -555,29 +556,31 @@ export default function AdminPage() {
 
                 <div className="space-y-2">
                   {data.hero.stats.map((stat, i) => (
-                    <div key={i} className="flex gap-3 items-center bg-slate-800/60 p-3 rounded-xl border border-slate-700/60">
+                    <div key={i} className="flex flex-col sm:flex-row gap-2 sm:gap-3 sm:items-center bg-slate-800/60 p-3 rounded-xl border border-slate-700/60">
                       <input
                         type="text"
                         value={stat.value}
                         onChange={(e) => updateStat(i, "value", e.target.value)}
                         placeholder="Value (e.g. Final Year)"
-                        className="w-1/3 px-3 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white font-mono"
+                        className="w-full sm:w-1/3 px-3 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white font-mono"
                       />
-                      <input
-                        type="text"
-                        value={stat.label}
-                        onChange={(e) => updateStat(i, "label", e.target.value)}
-                        placeholder="Label (e.g. B.Tech AI & Data Science)"
-                        className="flex-1 px-3 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => deleteStat(i)}
-                        className="p-2 text-slate-500 hover:text-red-400 transition-colors"
-                        title="Delete Stat"
-                      >
-                        ✕
-                      </button>
+                      <div className="flex gap-2 flex-1 items-center">
+                        <input
+                          type="text"
+                          value={stat.label}
+                          onChange={(e) => updateStat(i, "label", e.target.value)}
+                          placeholder="Label (e.g. B.Tech AI & Data Science)"
+                          className="flex-1 px-3 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => deleteStat(i)}
+                          className="p-2 text-slate-500 hover:text-red-400 transition-colors shrink-0"
+                          title="Delete Stat"
+                        >
+                          ✕
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -589,7 +592,7 @@ export default function AdminPage() {
           {tab === "about" && (
             <div className="space-y-6">
               {/* Card 1: Narrative & KPIs */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
                 <div>
                   <h2 className="text-lg font-semibold text-white">Academic &amp; Engineering Narrative</h2>
                   <p className="text-xs text-slate-500 mt-0.5">Displayed in Bento Card 1 (Academic &amp; Engineering Directive).</p>
@@ -680,8 +683,8 @@ export default function AdminPage() {
               </div>
 
               {/* Card 2: Leadership & Experience */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
-                <div className="flex items-center justify-between">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-semibold text-white">Leadership &amp; Industry Experience</h2>
                     <p className="text-xs text-slate-500 mt-0.5">Displayed in Bento Card 2.</p>
@@ -756,7 +759,7 @@ export default function AdminPage() {
               </div>
 
               {/* Card 3: Architectural Pillars */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
                 <div>
                   <h2 className="text-lg font-semibold text-white">Architectural Pillars (3 Cards)</h2>
                   <p className="text-xs text-slate-500 mt-0.5">Displayed across Bento Card 3.</p>
@@ -796,8 +799,8 @@ export default function AdminPage() {
               </div>
 
               {/* Card 4: Certifications */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
-                <div className="flex items-center justify-between">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-semibold text-white">Verified Certifications</h2>
                     <p className="text-xs text-slate-500 mt-0.5">Displayed in Bento Card 4.</p>
@@ -832,7 +835,7 @@ export default function AdminPage() {
                           className={inputCls}
                         />
                       </Field>
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <Field label="Issuer">
                           <input
                             type="text"
@@ -867,7 +870,7 @@ export default function AdminPage() {
 
           {/* ─── TAB: SKILLS ─────────────────────────────────────────────── */}
           {tab === "skills" && (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
               <div>
                 <h2 className="text-lg font-semibold text-white">Technical Stack &amp; Skills</h2>
                 <p className="text-xs text-slate-500 mt-0.5">Controls the continuous marquee badges in the Technical Stack section.</p>
@@ -908,7 +911,7 @@ export default function AdminPage() {
           {/* ─── TAB: PROJECTS ───────────────────────────────────────────── */}
           {tab === "projects" && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-semibold text-white">Projects ({data.projects.length})</h2>
                   <p className="text-xs text-slate-500">Live projects featured on your portfolio marquee and project cards.</p>
@@ -935,7 +938,7 @@ export default function AdminPage() {
 
               {/* Project editor modal / panel */}
               {editingProject && (
-                <div className="bg-slate-900 border-2 border-blue-500/50 rounded-2xl p-6 space-y-4 shadow-xl">
+                <div className="bg-slate-900 border-2 border-blue-500/50 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xl">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                     <h3 className="font-semibold text-white">
                       {isNewProject ? "Add New Project" : `Edit Project: ${editingProject.title}`}
@@ -1062,7 +1065,7 @@ export default function AdminPage() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                    <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                       <div className="truncate max-w-[200px]">
                         {proj.repoUrl ? (
                           <a href={proj.repoUrl} target="_blank" className="text-blue-400 hover:underline">
@@ -1097,7 +1100,7 @@ export default function AdminPage() {
 
           {/* ─── TAB: CONTACT ────────────────────────────────────────────── */}
           {tab === "contact" && (
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
               <div>
                 <h2 className="text-lg font-semibold text-white">Contact &amp; Social Links</h2>
                 <p className="text-xs text-slate-500 mt-0.5">Used across Contact section, Header, and Footer.</p>
@@ -1173,16 +1176,16 @@ export default function AdminPage() {
                 type="resume"
                 label="Resume PDF"
                 accept=".pdf,application/pdf"
-                hint="Upload your latest PDF resume. Replaces /resume.pdf directly so the 'Download Resume' button gives the new file."
-                previewUrl="/resume.pdf"
+                hint="Upload your latest PDF resume (max 4.5MB on Vercel). Stored in MongoDB and served live on the Download Resume button."
+                previewUrl="/api/assets/resume"
               />
 
               <FileUploader
                 type="profile"
                 label="Profile Picture"
                 accept="image/*"
-                hint="Upload a square JPEG/PNG. Replaces /Profile.jpeg on the hero profile card."
-                previewUrl="/Profile.jpeg"
+                hint="Upload a square JPEG/PNG. Stored in MongoDB and displayed on the hero profile card."
+                previewUrl="/api/assets/profile"
               />
             </div>
           )}

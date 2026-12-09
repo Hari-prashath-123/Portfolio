@@ -118,7 +118,7 @@ export default function About({ data }: { data?: AboutData }) {
       ]
 
   return (
-    <section id="about" className="relative py-28 px-4 bg-[#07090e] overflow-hidden">
+    <section id="about" className="relative py-16 sm:py-24 md:py-28 px-4 bg-[#07090e] overflow-hidden">
       {/* Background ambient lighting */}
       <div 
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-white/5 blur-[160px] rounded-full pointer-events-none -z-0" 
@@ -132,7 +132,7 @@ export default function About({ data }: { data?: AboutData }) {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
         <AnimateOnScroll animation="fade-up">
-          <div className="text-center space-y-4 mb-16">
+          <div className="text-center space-y-4 mb-10 sm:mb-16">
             <div className="inline-block">
               <span className="hud-tag">
                 <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] animate-pulse" />
@@ -149,9 +149,9 @@ export default function About({ data }: { data?: AboutData }) {
             {/* Download Resume CTA */}
             <div className="pt-2">
               <a
-                href="/resume.pdf"
-                download="Hariprashath-B-Resume.pdf"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl font-semibold text-sm text-white border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/40 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all duration-300 backdrop-blur-md"
+                href="/api/assets/resume"
+                download="Hariprashath-Resume.pdf"
+                className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3 rounded-2xl font-semibold text-sm text-white border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/40 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.12)] transition-all duration-300 backdrop-blur-md"
               >
                 <Download className="w-4 h-4" />
                 Download Resume
@@ -161,31 +161,31 @@ export default function About({ data }: { data?: AboutData }) {
         </AnimateOnScroll>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
 
           {/* BENTO CARD 1: Main Bio & Academic Narrative (2 Columns) */}
           <AnimateOnScroll animation="fade-up" delay={100} className="lg:col-span-2 h-full">
-            <div className="hud-card rounded-[32px] p-8 sm:p-10 h-full flex flex-col justify-between relative overflow-hidden border border-white/10 group hover:border-white/25 hover:shadow-[0_25px_60px_rgba(0,0,0,0.8)] transition-all duration-300">
+            <div className="hud-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 lg:p-10 h-full flex flex-col justify-between relative overflow-hidden border border-white/10 group hover:border-white/25 hover:shadow-[0_25px_60px_rgba(0,0,0,0.8)] transition-all duration-300">
               {/* Top Specular Sheen line */}
               <div 
                 className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none z-20"
                 aria-hidden="true"
               />
 
-              <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-white/50 tracking-widest uppercase flex items-center gap-2">
-                    <GraduationCap className="w-4 h-4 text-slate-300" />
+              <div className="space-y-5 sm:space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] sm:text-xs font-semibold text-white/50 tracking-widest uppercase flex items-center gap-2">
+                    <GraduationCap className="w-4 h-4 text-slate-300 shrink-0" />
                     // 01 · ACADEMIC & ENGINEERING DIRECTIVE
                   </span>
-                  <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                  <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     STATUS: ACTIVE CANDIDATE
                   </span>
                 </div>
 
                 <div className="space-y-4">
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
                     {heading}
                   </h3>
                   {paragraphs.map((p, idx) => (
@@ -216,25 +216,25 @@ export default function About({ data }: { data?: AboutData }) {
 
           {/* BENTO CARD 2: Leadership & Industry (1 Column) */}
           <AnimateOnScroll animation="fade-up" delay={200} className="h-full">
-            <div className="hud-card rounded-[32px] p-8 h-full flex flex-col justify-between relative overflow-hidden border border-white/10 group hover:border-white/25 hover:shadow-[0_25px_60px_rgba(0,0,0,0.8)] transition-all duration-300">
+            <div className="hud-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 h-full flex flex-col justify-between relative overflow-hidden border border-white/10 group hover:border-white/25 hover:shadow-[0_25px_60px_rgba(0,0,0,0.8)] transition-all duration-300">
               {/* Top Specular Sheen line */}
               <div 
                 className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none z-20"
                 aria-hidden="true"
               />
 
-              <div className="space-y-6">
+              <div className="space-y-5 sm:space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-white/50 tracking-widest uppercase flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-slate-300" />
+                  <span className="font-mono text-[11px] sm:text-xs font-semibold text-white/50 tracking-widest uppercase flex items-center gap-2">
+                    <Briefcase className="w-4 h-4 text-slate-300 shrink-0" />
                     // 02 · LEADERSHIP & INDUSTRY
                   </span>
                 </div>
 
                 <div className="space-y-3">
                   {experience.map((item, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 hover:bg-white/[0.05] transition-all duration-300 space-y-2">
-                      <div className="flex items-center justify-between">
+                    <div key={idx} className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 hover:bg-white/[0.05] transition-all duration-300 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
                         <span className="text-[10px] font-mono text-emerald-400 font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20">
                           {item.period}
                         </span>
@@ -302,18 +302,18 @@ export default function About({ data }: { data?: AboutData }) {
 
           {/* BENTO CARD 4: Verified Certifications & Industry Credentials (3 Columns full width) */}
           <AnimateOnScroll animation="fade-up" delay={350} className="lg:col-span-3">
-            <div className="hud-card rounded-[32px] p-8 sm:p-10 relative overflow-hidden border border-white/10 group hover:border-white/25 transition-all duration-300">
+            <div className="hud-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 lg:p-10 relative overflow-hidden border border-white/10 group hover:border-white/25 transition-all duration-300">
               {/* Top Specular Sheen line */}
               <div 
                 className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none z-20"
                 aria-hidden="true"
               />
 
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
-                    <Award className="w-4 h-4 text-emerald-400" />
-                    <span className="font-mono text-xs font-semibold text-white/50 tracking-widest uppercase">
+                    <Award className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span className="font-mono text-[11px] sm:text-xs font-semibold text-white/50 tracking-widest uppercase">
                       // 03 · VERIFIED INDUSTRY CREDENTIALS
                     </span>
                   </div>
@@ -334,7 +334,7 @@ export default function About({ data }: { data?: AboutData }) {
                     className="p-4 rounded-2xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/10 hover:border-white/25 transition-all duration-300 flex flex-col justify-between group/cert hover:-translate-y-1 hover:shadow-xl"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-white/50">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-mono text-white/50">
                         <span className="text-emerald-400/90 font-medium px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
                           {cert.type}
                         </span>

@@ -241,18 +241,18 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     <main className="min-h-screen">
       <Header />
 
-      <article className="py-12 px-4 relative z-10">
+      <article className="py-8 sm:py-12 px-4 relative z-10">
         <div className="max-w-3xl mx-auto">
           {/* Back Button */}
-          <Link href="/blog" className="inline-flex items-center gap-2 water-glass-btn px-4 py-2 rounded-xl text-xs font-semibold text-primary mb-8 hover:text-primary">
+          <Link href="/blog" className="inline-flex items-center gap-2 water-glass-btn px-4 py-2 rounded-xl text-xs font-semibold text-white mb-6 sm:mb-8 hover:text-white">
             <ArrowLeft className="w-4 h-4" />
             Back to Blog
           </Link>
 
           {/* Header Card */}
-          <div className="water-glass-card p-6 sm:p-8 rounded-3xl space-y-6 mb-10 shadow-2xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">{post.title}</h1>
-            <div className="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-primary">
+          <div className="water-glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl space-y-5 sm:space-y-6 mb-8 sm:mb-10 shadow-2xl">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight">{post.title}</h1>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-semibold uppercase tracking-wider text-primary">
               <time>
                 {new Date(post.date).toLocaleDateString("en-US", {
                   year: "numeric",
@@ -277,8 +277,9 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           </div>
 
           {/* Content */}
-          <div className="water-glass-panel p-6 sm:p-10 rounded-3xl space-y-6 text-muted-foreground text-base sm:text-lg leading-relaxed shadow-xl">
-            {post.content.split("\n\n").map((paragraph: string, idx: number) => {
+          <div className="water-glass-panel p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl space-y-5 sm:space-y-6 text-muted-foreground text-sm sm:text-lg leading-relaxed shadow-xl">
+            {post.content.trim().split("\n\n").map((rawParagraph: string, idx: number) => {
+              const paragraph = rawParagraph.trim()
               if (paragraph.startsWith("#")) {
                 const level = paragraph.match(/^#+/)?.[0].length || 1
                 const text = paragraph.replace(/^#+\s/, "")

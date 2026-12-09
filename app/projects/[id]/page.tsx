@@ -149,22 +149,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     <main className="min-h-screen">
       <Header />
 
-      <article className="py-12 px-4 relative z-10">
+      <article className="py-8 sm:py-12 px-4 relative z-10">
         <div className="max-w-3xl mx-auto">
           {/* Back Button */}
-          <Link href="/#projects" className="inline-flex items-center gap-2 water-glass-btn px-4 py-2 rounded-xl text-xs font-semibold text-primary mb-8 hover:text-primary">
+          <Link href="/#projects" className="inline-flex items-center gap-2 water-glass-btn px-4 py-2 rounded-xl text-xs font-semibold text-white mb-6 sm:mb-8 hover:text-white">
             <ArrowLeft className="w-4 h-4" />
             Back to Projects
           </Link>
 
           {/* Header Card */}
-          <div className="water-glass-card p-6 sm:p-8 rounded-3xl space-y-6 mb-10 shadow-2xl">
+          <div className="water-glass-card p-5 sm:p-8 rounded-2xl sm:rounded-3xl space-y-5 sm:space-y-6 mb-8 sm:mb-10 shadow-2xl">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">
                 {project.date} • {project.role}
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 tracking-tight">{project.title}</h1>
-              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">{project.description}</p>
+              <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 tracking-tight">{project.title}</h1>
+              <p className="text-sm sm:text-lg text-muted-foreground leading-relaxed">{project.description}</p>
             </div>
 
             {/* Tags */}
@@ -201,17 +201,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
 
           {/* Main Content */}
-          <div className="space-y-10">
-            <section className="water-glass-panel p-6 sm:p-8 rounded-3xl">
+          <div className="space-y-6 sm:space-y-10">
+            <section className="water-glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
               <h2 className="text-xl sm:text-2xl font-bold mb-3 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-white" />
                 Overview
               </h2>
-              <p className="text-muted-foreground leading-relaxed text-base">{project.fullDescription}</p>
+              <p className="text-muted-foreground leading-relaxed text-sm sm:text-base whitespace-pre-line">{project.fullDescription}</p>
             </section>
 
             {/* Tech Stack */}
-            <section className="water-glass-panel p-6 sm:p-8 rounded-3xl">
+            <section className="water-glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
               <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary" />
                 Technology Stack
@@ -227,7 +227,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </section>
 
             {/* Key Achievements */}
-            <section className="water-glass-panel p-6 sm:p-8 rounded-3xl">
+            <section className="water-glass-panel p-5 sm:p-8 rounded-2xl sm:rounded-3xl">
               <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-accent" />
                 Key Achievements

@@ -11,12 +11,12 @@ export default function Header({ name }: { name?: string }) {
   const displayName = name ? name.split(" ")[0] : "Hariprashath"
 
   const navItems = [
-    { label: "Home", href: "#" },
-    { label: "About", href: "#about" },
-    { label: "Roadmap", href: "#roadmap" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/#about" },
+    { label: "Roadmap", href: "/#roadmap" },
+    { label: "Skills", href: "/#skills" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Contact", href: "/#contact" },
   ]
 
   return (
@@ -64,12 +64,12 @@ export default function Header({ name }: { name?: string }) {
               </svg>
             )}
           </button>
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="hud-tag px-5 py-2 hover:bg-white/15 hover:text-white border border-white/20 hover:border-white/40 transition-all text-xs font-semibold text-white/90 shadow-sm"
           >
             Hire Me
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -94,37 +94,44 @@ export default function Header({ name }: { name?: string }) {
             )}
           </button>
           <button
-            className="p-2 text-white/80"
+            className="p-2 text-white/80 rounded-lg hover:bg-white/5 transition-colors"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            {isOpen ? (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="absolute top-full left-0 right-0 bg-[#07090e]/95 backdrop-blur-2xl border-b border-white/10 md:hidden animate-in fade-in slide-in-from-top-2">
-            <nav className="flex flex-col gap-4 p-5">
+          <div className="absolute top-full left-0 right-0 bg-[#07090e]/95 backdrop-blur-2xl border-b border-white/10 md:hidden animate-in fade-in slide-in-from-top-2 shadow-2xl">
+            <nav className="flex flex-col gap-1 p-4 sm:p-5">
               {navItems.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="text-base font-medium text-white/80 hover:text-white"
+                  className="text-base font-medium text-white/80 hover:text-white py-2.5 px-3 rounded-xl hover:bg-white/5 transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.label}
                 </Link>
               ))}
-              <a
-                href="#contact"
-                className="hud-pill-btn w-full mt-2"
+              <Link
+                href="/#contact"
+                className="hud-pill-btn w-full mt-3 py-3 text-sm"
                 onClick={() => setIsOpen(false)}
               >
                 Hire Me
-              </a>
+              </Link>
             </nav>
           </div>
         )}

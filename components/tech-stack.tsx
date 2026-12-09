@@ -47,14 +47,14 @@ export default function TechStack({ skills }: { skills?: SkillsData }) {
   const row2Double = [...row2, ...row2]
 
   return (
-    <section id="skills" className="relative py-28 px-4 overflow-hidden bg-[#07090e]">
+    <section id="skills" className="relative py-16 sm:py-24 md:py-28 px-4 overflow-hidden bg-[#07090e]">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-white/5 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header - Silver White HUD Theme */}
         <AnimateOnScroll animation="fade-up">
-          <div className="text-center space-y-4 mb-16">
+          <div className="text-center space-y-4 mb-10 sm:mb-16">
             <div className="inline-block">
               <span className="hud-tag">
                 <span className="text-white font-bold">#</span>
@@ -79,7 +79,7 @@ export default function TechStack({ skills }: { skills?: SkillsData }) {
                 {row1Double.map((tech, index) => (
                   <div
                     key={`${tech}-${index}`}
-                    className="water-glass-pill px-5 py-2.5 rounded-2xl flex items-center gap-2 text-sm font-medium text-white/90 whitespace-nowrap border border-white/10 hover:border-white/30 hover:scale-105 transition-all duration-200"
+                    className="water-glass-pill px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-medium text-white/90 whitespace-nowrap border border-white/10 hover:border-white/30 hover:scale-105 transition-all duration-200"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
                     {tech}
@@ -94,7 +94,7 @@ export default function TechStack({ skills }: { skills?: SkillsData }) {
                 {row2Double.map((tech, index) => (
                   <div
                     key={`${tech}-${index}`}
-                    className="water-glass-pill px-5 py-2.5 rounded-2xl flex items-center gap-2 text-sm font-medium text-white/90 whitespace-nowrap border border-white/10 hover:border-white/30 hover:scale-105 transition-all duration-200"
+                    className="water-glass-pill px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-medium text-white/90 whitespace-nowrap border border-white/10 hover:border-white/30 hover:scale-105 transition-all duration-200"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
                     {tech}

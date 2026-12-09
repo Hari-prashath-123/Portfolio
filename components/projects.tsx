@@ -81,14 +81,14 @@ export default function Projects({ projects }: { projects?: Project[] }) {
   const PROJECTS_DOUBLE = [...activeProjects, ...activeProjects]
 
   return (
-    <section id="projects" className="relative py-28 px-4 bg-[#07090e] overflow-hidden">
+    <section id="projects" className="relative py-16 sm:py-24 md:py-28 px-4 bg-[#07090e] overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-white/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header - Silver White HUD Theme */}
         <AnimateOnScroll animation="fade-up">
-          <div className="text-center space-y-4 mb-16">
+          <div className="text-center space-y-4 mb-10 sm:mb-16">
             <div className="inline-block">
               <span className="hud-tag">
                 <span className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.8)]" />
@@ -117,7 +117,7 @@ export default function Projects({ projects }: { projects?: Project[] }) {
                 return (
                   <div
                     key={`${project.id}-${index}`}
-                    className="flex-shrink-0 w-[300px] sm:w-[340px] mx-3 h-[360px]"
+                    className="flex-shrink-0 w-[275px] sm:w-[340px] mx-2 sm:mx-3 h-[350px] sm:h-[360px]"
                   >
                     <ProjectCard
                       {...project}
